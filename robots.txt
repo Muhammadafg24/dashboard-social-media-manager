@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muhammadafg24.github.io/dashboard-social-media-manager/sitemap.xml
