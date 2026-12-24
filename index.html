@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Social Media Manager — Kalender Konten Multi-Platform</title>
+<meta name="description" content="Dashboard kalender konten untuk social media manager: jadwal posting Instagram, TikTok, Facebook, Threads, dan YouTube, status produksi, pilar konten, penanda terlambat, dan ekspor CSV. Proyek konsep dari brief Portolabs.">
+<meta property="og:title" content="Dashboard Social Media Manager">
+<meta property="og:description" content="Kalender konten multi-platform dengan status, pilar, penanda deadline, dan ekspor CSV. Proyek konsep portofolio.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dashboard Social Media Manager","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Kalender konten multi-platform untuk social media manager. Proyek konsep berdasarkan brief Portolabs."}
+</script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>📱 Dashboard Social Media Manager</h1>
+    <p class="sub">Kalender konten Instagram, TikTok, Facebook, Threads &amp; YouTube dalam satu tempat. Semua konten di bawah ini data contoh.</p>
+  </div>
+  <div class="actions">
+    <button id="btnExport" type="button">⬇ Ekspor CSV</button>
+    <button id="btnReset" type="button" class="ghost">Reset data contoh</button>
+  </div>
+</header>
+
+<section class="stats" id="stats" aria-label="Ringkasan"></section>
+
+<section class="card">
+  <div class="cal-head">
+    <button id="prevMonth" type="button" aria-label="Bulan sebelumnya">‹</button>
+    <h2 id="monthLabel"></h2>
+    <button id="nextMonth" type="button" aria-label="Bulan berikutnya">›</button>
+    <button id="todayBtn" type="button" class="ghost small">Hari ini</button>
+  </div>
+  <div class="cal-grid cal-days" aria-hidden="true">
+    <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+  </div>
+  <div class="cal-grid" id="calendar"></div>
+  <p class="hint">Klik tanggal buat ngisi tanggal di form. Chip merah = terlambat belum tayang, kuning = mepet (≤2 hari).</p>
+</section>
+
+<div class="layout">
+  <section class="card">
+    <h2 id="formTitle">Tambah konten</h2>
+    <form id="itemForm">
+      <label>Judul konten <input name="title" required maxlength="90" placeholder="mis. Reels tips memilih biji kopi"></label>
+      <div class="row">
+        <label>Platform <select name="platform"></select></label>
+        <label>Format <select name="format"></select></label>
+      </div>
+      <div class="row">
+        <label>Pilar konten <select name="pillar"></select></label>
+        <label>Status <select name="status"></select></label>
+      </div>
+      <div class="row">
+        <label>Tanggal tayang <input name="date" type="date" required></label>
+        <label>Jam <input name="time" type="time" required value="19:00"></label>
+      </div>
+      <label>PIC <input name="pic" maxlength="40" placeholder="nama penanggung jawab (contoh)"></label>
+      <label>Draft caption <textarea name="caption" rows="3" maxlength="500" placeholder="tulis draft caption di sini…"></textarea></label>
+      <div class="row">
+        <button type="submit" id="submitBtn">Simpan konten</button>
+        <button type="button" id="cancelEdit" class="ghost" hidden>Batal edit</button>
+      </div>
+      <p class="hint" id="formMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Daftar konten</h2>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Cari judul / caption / PIC…">
+      <select id="fPlatform"></select>
+      <select id="fStatus"></select>
+      <select id="fPillar"></select>
+    </div>
+    <div id="breakdown" class="breakdown"></div>
+    <ul id="list" class="list"></ul>
+    <p class="hint" id="listMsg"></p>
+  </section>
+</div>
+
+<footer>
+  <p><strong>Proyek konsep buat portofolio</strong> — dibuat berdasarkan brief Portolabs
+  “<a href="https://portolabs.id/app/brief/template-notion-untuk-social-media-manager">Template Notion untuk Social Media Manager</a>”,
+  bukan klien berbayar. Brief aslinya minta template Notion; struktur databasenya saya tulis di
+  <code>template-notion.md</code>, dan dashboard web ini versi interaktifnya. Semua judul konten, PIC, dan caption adalah data contoh.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
